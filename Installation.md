@@ -60,4 +60,4 @@ debug:  spank: opening plugin stack /etc/slurm/plugstack.conf.d/pyxis.conf
 debug3: Couldn't find sym 'slurm_spank_job_prolog' in the plugin [...]
 debug2: spank: /usr/local/lib/slurm/spank_pyxis.so: no callbacks in this context
 ```
-This is normal: the Pyxis plugin does not implement all SPANK callbacks.
+This is normal: the Pyxis plugin does not implement all the Slurm plugin callbacks.
