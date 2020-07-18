@@ -47,17 +47,18 @@ PRETTY_NAME="CentOS Linux 8 (Core)"
 ```
 
 #### slurmd 
-The `slurmd` daemon should fail to start if the plugin file is missing or invalid, for instance:
-```
-slurmd: error: spank: /usr/local/lib/slurm/spank_pyxis.so: Plugin file not found
-slurmd: error: spank: /etc/slurm/plugstack.conf.d/pyxis.conf:1: Failed to load plugin /usr/local/lib/slurm/spank_pyxis.so. Aborting.
-slurmd: error: slurmd initialization failed
-```
-
-With the default log level, there will be no message in the slurmd log if the plugin loads successfully. Increasing the log level of slurmd should yield:
+With the default log level, there will be no message in the slurmd log if the plugin loads successfully. Increasing the log level should yield:
 ```
 debug:  spank: opening plugin stack /etc/slurm/plugstack.conf.d/pyxis.conf
 debug3: Couldn't find sym 'slurm_spank_job_prolog' in the plugin [...]
 debug2: spank: /usr/local/lib/slurm/spank_pyxis.so: no callbacks in this context
 ```
 This is normal: the Pyxis plugin does not implement all the Slurm plugin callbacks.
+
+If the plugin file is missing or invalid, slurmd will fail to start:
+```
+slurmd: error: spank: /usr/local/lib/slurm/spank_pyxis.so: Plugin file not found
+slurmd: error: spank: /etc/slurm/plugstack.conf.d/pyxis.conf:1: Failed to load plugin /usr/local/lib/slurm/spank_pyxis.so. Aborting.
+slurmd: error: slurmd initialization failed
+```
+
