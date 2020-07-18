@@ -54,11 +54,10 @@ slurmd: error: spank: /etc/slurm/plugstack.conf.d/pyxis.conf:1: Failed to load p
 slurmd: error: slurmd initialization failed
 ```
 
-With the default log level, there will be no message in the slurmd log if the plugin loads successfully. Increase the log level of slurmd should yield the following:
+With the default log level, there will be no message in the slurmd log if the plugin loads successfully. Increasing the log level of slurmd should yield:
 ```
 debug:  spank: opening plugin stack /etc/slurm/plugstack.conf.d/pyxis.conf
-debug3: Couldn't find sym 'slurm_spank_job_prolog' in the plugin
-[...]
+debug3: Couldn't find sym 'slurm_spank_job_prolog' in the plugin [...]
 debug2: spank: /usr/local/lib/slurm/spank_pyxis.so: no callbacks in this context
 ```
 This is normal: the Pyxis plugin does not implement all SPANK callbacks.
