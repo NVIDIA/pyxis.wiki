@@ -1,6 +1,6 @@
 ## Overview
 Pyxis being a SPANK plugin, the new command-line arguments it introduces are directly added to srun.
-```console
+```
 $ srun --help
 ...
       --container-image=[USER@][REGISTRY#]IMAGE[:TAG]|PATH
@@ -37,3 +37,21 @@ $ srun --help
       --no-container-remap-root
                               [pyxis] do not remap to root inside the container
 ```
+
+## --container-image
+This argument activates the Pyxis plugin and containerizes the submitted job. If no container registry is specified, the image will be pulled from [Docker Hub](https://hub.docker.com/):
+```
+$ srun --container-image=centos grep PRETTY /etc/os-release
+PRETTY_NAME="CentOS Linux 8 (Core)"
+```
+
+You can pull the container image from any container registry, like you would do with the docker CLI:
+```
+$ srun --container-image nvcr.io/nvidia/pytorch:20.03-py3
+```
+
+You can use a squashfs file (from `--container-save` or [`enroot export`](https://github.com/NVIDIA/enroot/blob/master/doc/cmd/export.md)) by passing its path as the argument:
+```
+$ srun --container-image ~/ubuntu.sqsh
+```
+If this file is on a shared filesystem, this is is useful for avoiding to pull the same image on all nodes of your cluster.
