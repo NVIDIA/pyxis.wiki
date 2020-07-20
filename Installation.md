@@ -31,9 +31,7 @@ $ sudo systemctl restart slurmd
 #### RHEL-based distributions
 Generating RPM packages is not supported for now, it is recommended to install without packages.
 
-## Verifying
-
-#### srun
+## Verifying (srun)
 From the login node, you can first verify if the Pyxis plugin injects its arguments correctly:
 ```console
 $ srun --help | grep container-image
@@ -57,7 +55,7 @@ $ srun --container-image=centos grep PRETTY /etc/os-release
 PRETTY_NAME="CentOS Linux 8 (Core)"
 ```
 
-#### slurmd 
+## Verifying (slurmd)
 With the default log level, there will be no message in the slurmd log if the plugin loads successfully. Increasing the log level should yield:
 ```
 debug:  spank: opening plugin stack /etc/slurm/plugstack.conf.d/pyxis.conf
