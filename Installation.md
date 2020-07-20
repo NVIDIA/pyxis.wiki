@@ -29,7 +29,7 @@ $ sudo systemctl restart slurmd
 ```
 
 #### RHEL-based distributions
-Generating yum packages is not supported for now, it is recommended to install without packages.
+Generating RPM packages is not supported for now, it is recommended to install without packages.
 
 ## Verifying
 
