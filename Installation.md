@@ -40,6 +40,17 @@ $ srun --help | grep container-image
       --container-image=[USER@][REGISTRY#]IMAGE[:TAG]|PATH
 ```
 
+If the Pyxis arguments are not showing up, try using `strace` to check if your plugstack configuration is processed correctly. For example, this is what you should see when Pyxis is working correctly:
+```console
+$ strace -e openat srun --help >/dev/null
+[...]
+openat(AT_FDCWD, "/etc/slurm/plugstack.conf", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/etc/slurm/plugstack.conf.d", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 4
+openat(AT_FDCWD, "/etc/slurm/plugstack.conf.d/pyxis.conf", O_RDONLY|O_CLOEXEC) = 4
+openat(AT_FDCWD, "/usr/local/lib/slurm/spank_pyxis.so", O_RDONLY|O_CLOEXEC) = 5
++++ exited with 0 +++
+```
+
 Afterwards, you can submit a simple containerized job:
 ```
 $ srun --container-image=centos grep PRETTY /etc/os-release
