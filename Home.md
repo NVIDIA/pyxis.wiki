@@ -21,6 +21,6 @@ This is challenging to achieve if using a container runtime not integrated with 
 * We can automatically cleanup containers when a job finishes, no need to add a custom Slurm epilog.
 
 ## Presentations
-[Slurm User Group Meeting 2019](https://slurm.schedmd.com/SLUG19/NVIDIA_Containers.pdf)  
-[FOSDEM 2020](https://fosdem.org/2020/schedule/event/containers_hpc_unprivileged/attachments/slides/3711/export/events/attachments/containers_hpc_unprivileged/slides/3711/containers_hpc_unprivileged.pdf)
+Slurm User Group Meeting 2019: [Slides](https://slurm.schedmd.com/SLUG19/NVIDIA_Containers.pdf)  
+FOSDEM 2020: [Slides](https://fosdem.org/2020/schedule/event/containers_hpc_unprivileged/attachments/slides/3711/export/events/attachments/containers_hpc_unprivileged/slides/3711/containers_hpc_unprivileged.pdf) [Video](https://ftp.osuosl.org/pub/fosdem/2020/UD2.208/containers_hpc_unprivileged.mp4)
 
