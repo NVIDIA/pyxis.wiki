@@ -12,7 +12,7 @@ You can use `enroot` directly as a container runtime on your cluster. `enroot` i
 
 #### Simple interface
 * The command-line arguments are added directly to `srun`. Users are already familiar with this command and just have to learn a few additional arguments, instead of a set of new CLI commands to import/create/start/remove a container.
-* The container runtime could be swapped with another one while keeping the same `srun` API for users. An early prototype of pyxis used [LXC](https://github.com/lxc/lxc) and provided the same API.
+* The container runtime could be swapped with another one while keeping the same `srun` API for users. An early prototype of pyxis used [LXC](https://github.com/lxc/lxc) and provided the same command-line arguments.
 
 #### Integration with Slurm
 * Since pyxis is integrated with Slurm, we can have all local tasks be part of the same container (shared filesystem and namespaces).  
