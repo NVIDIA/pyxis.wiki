@@ -1,6 +1,6 @@
 ## What is pyxis?
 
-Pyxis is a SPANK plugin for the Slurm Workload Manager. It allows unprivileged cluster users to run containerized tasks through the `srun` command:
+Pyxis is a SPANK plugin for the Slurm Workload Manager. It allows unprivileged cluster users to run containerized tasks through the `srun` command, providing an experience very similar to bare-metal jobs:
 ```
 $ srun --container-image ubuntu:20.04 --pty bash
 ```  
