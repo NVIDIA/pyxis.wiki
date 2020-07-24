@@ -55,3 +55,32 @@ You can use a squashfs file (from `--container-save` or [`enroot export`](https:
 $ srun --container-image ~/ubuntu.sqsh
 ```
 If this file is on a shared filesystem, this is is useful for avoiding to pull the same image on all nodes of your cluster.
+
+## --container-mounts
+This argument can be used to expose folders or files from the host system to the container. It is similar to the `-v` (or `--mount type=bind`) argument of `docker run`.  
+
+For instance, to bind-mount the `/mnt` folder from the host as `/data` inside the container:
+```
+$ srun --container-image ubuntu --container-mounts /mnt:/data ls /data
+```
+
+Using the same syntax, you can also mount files:
+```
+$ srun --container-image ubuntu --container-mounts /etc/os-release:/host/os-release cat /host/os-release
+```
+
+If the source and destination are identical, you can use the short-form with a single path:
+```
+$ srun --container-image ubuntu --container-mounts /mnt ls /mnt
+```
+
+You can also use relative paths (using the job's current working directory):
+```
+$ srun --container-image ubuntu --container-mounts ./config:/root/config cat /root/config
+```
+
+Finally, you can use additional mount flags such as `ro` (read-only), to prevent the container from unintentionally modifying the content from the host:
+```
+$ srun --container-image ubuntu --container-mounts /tmp/config:/root/config:ro sh -c 'echo oops > /root/config'
+/usr/bin/sh: 1: cannot create /root/config: Read-only file system
+```
