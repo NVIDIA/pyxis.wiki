@@ -126,7 +126,7 @@ As you will land in the same container, this approach can be used to debug or pr
 ## --container-save
 Exports the container filesystem to a squashfs file after the job completes. This file can then be passed to `--container-image`.
 
-This option is useful to avoid storming a container registry with requests when running a large distributed job,  all the nodes node will pull the image  simultaneously (if the layers are not cached already on some nodes).
+This option is useful to avoid storming a container registry with requests when running a large distributed job,  all the nodes will pull the image  simultaneously (unless the layers are cached already on some nodes).
 
 Instead you can have a single job pull the container image, save it to a parallel filesystem, and then all the nodes can use the squashfs file from this shared filesystem.
 ```
