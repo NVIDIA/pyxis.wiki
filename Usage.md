@@ -106,7 +106,7 @@ $ srun --container-name=myubuntu which file
 /usr/bin/file
 ```
 
-You can use `--container-name` if the container is running, in this case it will behave like `docker exec`. This is particularly useful on the login node of the cluster, to join a running container without having to ssh to the compute node:
+You can use `--container-name` if the container is running, in this case it will behave like `docker exec`. This is particularly useful on the login node of the cluster, combined with `--jobid`, to join a running container without having to ssh to the compute node:
 ```
 # From a compute node, or inside a sbatch script
 $ srun --container-name=myapp --container-mounts /mnt:/data ./myapp
