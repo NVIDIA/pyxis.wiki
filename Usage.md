@@ -137,7 +137,7 @@ $ srun --nodes=128 --container-image /lustre/felix/pytorch.sqsh python train.py
 This argument can also be useful to save the state of a container across jobs, as it is not possible with `--container-name`.
 
 ## --container-workdir
-By default, the working directory of the job will be taken from the container image (e.g. `WORKDIR` in a Dockerfile). This argument is equivalent to `docker run --workdir` and allows to override this path.
+By default, the working directory of the job will be taken from the container image (`WORKDIR` in a Dockerfile). This argument is equivalent to `docker run --workdir` and allows to override this path.
 ```
 $ srun --container-image nvcr.io#nvidia/pytorch:20.03-py3 pwd
 /workspace
@@ -146,3 +146,42 @@ $ srun --container-image nvcr.io/nvidia/pytorch:20.03-py3 --container-workdir /r
 /root
 ```
 
+## --[no-]container-remap-root
+These arguments control whether the user will see themselves as UID 0 (root) or their usual UID when inside the container. This feature relies on the [user namespaces](https://en.wikipedia.org/wiki/Linux_namespaces#User_ID_(user)) feature of the Linux kernel, and thus the container is never granted additional privileges.
+```
+$ whoami 
+fabecassis
+
+$ srun --container-image ubuntu:20.04 --container-remap-root whoami
+root
+
+$ srun --container-image ubuntu:20.04 --no-container-remap-root whoami
+fabecassis
+```
+Being root inside the container is useful to install packages, or in general for any application that expects to be root (e.g. checks that the UID is 0).
+
+Being yourself inside the container is useful for applications that refuse to run as root (like `OpenMPI`), or scripts that get confused by the sudden change of UID and home directory.
+
+There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the pyxis configuration. The default behavior is to remap root, hence `--container-remap-root` is a no-op in this situation.
+
+## --[no-]container-mount-home
+These arguments control whether the user's home directory should be mounted inside the container. This could also be achieved with `--container-mounts`.
+
+If you are root inside the container (see above section), the directory will be mounted to `/root`:
+```
+$ srun --container-image ubuntu --container-mount-home --container-remap-root sh -c 'echo $HOME ; ls $HOME'
+/root
+[...]
+```
+If your UID is unchanged inside the container, the directory will be mounted at the same location than the host:
+```
+$ echo $HOME
+/home/fabecassis
+
+$ srun --container-image ubuntu --container-mount-home --no-container-remap-root sh -c 'echo $HOME ; ls $HOME'
+/home/fabecassis
+[...]
+```
+Mounting your home directory inside of the container is useful if you need to use code or configuration files (such as your `.bashrc`) stored outside of the container image. 
+
+There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the enroot setting [`ENROOT_MOUNT_HOME`](https://github.com/NVIDIA/enroot/blob/v3.1.0/doc/standard-hooks.md). Mounting the home directory by default can create problems (such as the user's `.bashrc` overriding environment variables from the container), so it is not recommended.
