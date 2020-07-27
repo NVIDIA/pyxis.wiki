@@ -106,6 +106,11 @@ $ srun --container-name=myubuntu which file
 /usr/bin/file
 ```
 
+If you don't need to add anything to the container, you can also use this argument combined with a no-op command like `true`, to behave like `docker pull` and `docker create`, to prepare the container on all nodes before launching the application.
+```
+$ srun --container-image=ubuntu:20.04 --container-name=myubuntu true
+```
+
 If the container is running, `--container-name` will behave like `docker exec`. This is particularly useful on the login node of the cluster combined with `--jobid`, to join a running container without having to ssh to the compute node:
 ```
 # From a compute node, or inside a sbatch script
@@ -117,3 +122,16 @@ TARGET SOURCE               FSTYPE OPTIONS
 /data  /dev/nvme2n1p2[/mnt] ext4   rw,relatime,errors=remount-ro
 ```
 As you will land in the same container, this approach can be used to debug or profile your app with gdb, perf_events, strace, etc.
+
+## --container-save
+Exports the container filesystem to a squashfs file after the job completes. This file can then be passed to `--container-image`.
+
+This option is useful to avoid storming a container registry with requests when running a large distributed job,  all the nodes node will pull the image  simultaneously (if the layers are not cached already on some nodes).
+
+Instead you can have a single job pull the container image, save it to a parallel filesystem, and then all the nodes can use the squashfs file from this shared filesystem.
+```
+$ srun --ntasks=1 --container-image nvcr.io/nvidia/pytorch:20.03-py3 --container-save /lustre/felix/pytorch.sqsh true
+$ srun --nodes=128 --container-image /lustre/felix/pytorch.sqsh python train.py
+```
+
+This argument can also be useful to save the state of a container across jobs, as it is not possible with `--container-name`.
