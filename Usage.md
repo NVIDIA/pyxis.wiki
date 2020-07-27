@@ -130,8 +130,19 @@ This option is useful to avoid storming a container registry with requests when 
 
 Instead you can have a single job pull the container image, save it to a parallel filesystem, and then all the nodes can use the squashfs file from this shared filesystem.
 ```
-$ srun --ntasks=1 --container-image nvcr.io/nvidia/pytorch:20.03-py3 --container-save /lustre/felix/pytorch.sqsh true
+$ srun --ntasks=1 --container-image nvcr.io#nvidia/pytorch:20.03-py3 --container-save /lustre/felix/pytorch.sqsh true
 $ srun --nodes=128 --container-image /lustre/felix/pytorch.sqsh python train.py
 ```
 
 This argument can also be useful to save the state of a container across jobs, as it is not possible with `--container-name`.
+
+## --container-workdir
+By default, the working directory of the job will be taken from the container image (e.g. `WORKDIR` in a Dockerfile). This argument is equivalent to `docker run --workdir` and allows to override this path.
+```
+$ srun --container-image nvcr.io#nvidia/pytorch:20.03-py3 pwd
+/workspace
+
+$ srun --container-image nvcr.io/nvidia/pytorch:20.03-py3 --container-workdir /root pwd
+/root
+```
+
