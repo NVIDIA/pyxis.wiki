@@ -32,10 +32,16 @@ $ srun --help
                               directory
       --container-remap-root  [pyxis] ask to be remapped to root inside the
                               container. Does not grant elevated system
-                              permissions, despite appearances. (default)
+                              permissions, despite appearances.
 
       --no-container-remap-root
                               [pyxis] do not remap to root inside the container
+      --container-entrypoint  [pyxis] execute the entrypoint from the container
+                              image
+
+      --no-container-entrypoint
+                              [pyxis] do not execute the entrypoint from the
+                              container image
 ```
 
 ## --container-image
