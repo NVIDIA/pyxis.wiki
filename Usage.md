@@ -93,7 +93,7 @@ $ srun --container-image ubuntu --container-mounts /tmp/config:/root/config:ro s
 
 ## --container-name
 This argument is used to save the state of the container filesystem, in order to reuse it across `srun` commands. This is similar to `docker run --name`, and it is used to run or install additional tools required by the application.
-```bash
+```console
 # The file utility is not installed by default.
 $ srun --container-image=ubuntu:20.04 which file
 srun: error: luna-0173: task 0: Exited with exit code 1
@@ -112,7 +112,7 @@ $ srun --container-image=ubuntu:20.04 --container-name=myubuntu true
 ```
 
 If the container is running, `--container-name` will behave like `docker exec`. This is particularly useful on the login node of the cluster combined with `--jobid`, to join a running container without having to ssh to the compute node:
-```bash
+```console
 # From a compute node, or inside a sbatch script
 $ srun --container-name=myapp --container-mounts /mnt:/data ./myapp
 
