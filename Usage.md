@@ -1,6 +1,6 @@
 ## Overview
 Pyxis being a SPANK plugin, the new command-line arguments it introduces are directly added to srun.
-```
+```console
 $ srun --help
 ...
       --container-image=[USER@][REGISTRY#]IMAGE[:TAG]|PATH
@@ -46,18 +46,18 @@ $ srun --help
 
 ## --container-image
 This argument activates the Pyxis plugin and containerizes the submitted job. If no container registry is specified, the image will be pulled from [Docker Hub](https://hub.docker.com/):
-```
+```console
 $ srun --container-image=centos grep PRETTY /etc/os-release
 PRETTY_NAME="CentOS Linux 8 (Core)"
 ```
 
 You can pull the container image from any container registry, like you would do with the docker CLI:
-```
+```console
 $ srun --container-image nvcr.io/nvidia/pytorch:20.03-py3
 ```
 
 You can use a squashfs file (from `--container-save` or [`enroot export`](https://github.com/NVIDIA/enroot/blob/master/doc/cmd/export.md)) by passing its path as the argument:
-```
+```console
 $ srun --container-image ~/ubuntu.sqsh
 ```
 If this file is on a shared filesystem, this is is useful for avoiding to pull the same image on all nodes of your cluster.
@@ -66,34 +66,34 @@ If this file is on a shared filesystem, this is is useful for avoiding to pull t
 This argument can be used to expose folders or files from the host system to the container. It is similar to the `-v` (or `--mount type=bind`) argument of `docker run`.  
 
 For instance, to bind-mount the `/mnt` folder from the host as `/data` inside the container:
-```
+```console
 $ srun --container-image ubuntu --container-mounts /mnt:/data ls /data
 ```
 
 Using the same syntax, you can also mount files:
-```
+```console
 $ srun --container-image ubuntu --container-mounts /etc/os-release:/host/os-release cat /host/os-release
 ```
 
 If the source and destination are identical, you can use the short-form with a single path:
-```
+```console
 $ srun --container-image ubuntu --container-mounts /mnt ls /mnt
 ```
 
 You can also use relative paths (using the job's current working directory):
-```
+```console
 $ srun --container-image ubuntu --container-mounts ./config:/root/config cat /root/config
 ```
 
 Finally, you can use additional mount flags such as `ro` (read-only), to prevent the container from unintentionally modifying the content from the host:
-```
+```console
 $ srun --container-image ubuntu --container-mounts /tmp/config:/root/config:ro sh -c 'echo oops > /root/config'
 /usr/bin/sh: 1: cannot create /root/config: Read-only file system
 ```
 
 ## --container-name
 This argument is used to save the state of the container filesystem, in order to reuse it across `srun` commands. This is similar to `docker run --name`, and it is used to run or install additional tools required by the application.
-```
+```bash
 # The file utility is not installed by default.
 $ srun --container-image=ubuntu:20.04 which file
 srun: error: luna-0173: task 0: Exited with exit code 1
@@ -107,12 +107,12 @@ $ srun --container-name=myubuntu which file
 ```
 
 If you don't need to add anything to the container, you can also use this argument combined with a no-op command like `true`, to behave like `docker pull` and `docker create`, to prepare the container on all nodes before launching the application.
-```
+```console
 $ srun --container-image=ubuntu:20.04 --container-name=myubuntu true
 ```
 
 If the container is running, `--container-name` will behave like `docker exec`. This is particularly useful on the login node of the cluster combined with `--jobid`, to join a running container without having to ssh to the compute node:
-```
+```bash
 # From a compute node, or inside a sbatch script
 $ srun --container-name=myapp --container-mounts /mnt:/data ./myapp
 
@@ -129,7 +129,7 @@ Exports the container filesystem to a squashfs file after the job completes. Thi
 This option is useful to avoid storming a container registry with requests when running a large distributed job,  all the nodes will pull the image  simultaneously (unless the layers are cached already on some nodes).
 
 Instead you can have a single job pull the container image, save it to a parallel filesystem, and then all the nodes can use the squashfs file from this shared filesystem.
-```
+```console
 $ srun --ntasks=1 --container-image nvcr.io#nvidia/pytorch:20.03-py3 --container-save /lustre/felix/pytorch.sqsh true
 $ srun --nodes=128 --container-image /lustre/felix/pytorch.sqsh python train.py
 ```
@@ -138,7 +138,7 @@ This argument can also be useful to save the state of a container across jobs, a
 
 ## --container-workdir
 By default, the working directory of the job will be taken from the container image (`WORKDIR` in a Dockerfile). This argument is equivalent to `docker run --workdir` and allows to override this path.
-```
+```console
 $ srun --container-image nvcr.io#nvidia/pytorch:20.03-py3 pwd
 /workspace
 
@@ -148,7 +148,7 @@ $ srun --container-image nvcr.io/nvidia/pytorch:20.03-py3 --container-workdir /r
 
 ## --[no-]container-remap-root
 These arguments control whether the user will see themselves as UID 0 (root) or their usual UID when inside the container. This feature relies on the [user namespaces](https://en.wikipedia.org/wiki/Linux_namespaces#User_ID_(user)) feature of the Linux kernel, and thus the container is never granted additional privileges.
-```
+```console
 $ whoami 
 fabecassis
 
@@ -168,13 +168,13 @@ There is a positive and negative form for this option, as the default behavior (
 These arguments control whether the user's home directory should be mounted inside the container. This could also be achieved with `--container-mounts`.
 
 If you are root inside the container (see above section), the directory will be mounted to `/root`:
-```
+```console
 $ srun --container-image ubuntu --container-mount-home --container-remap-root sh -c 'echo $HOME ; ls $HOME'
 /root
 [...]
 ```
 If your UID is unchanged inside the container, the directory will be mounted at the same location than the host:
-```
+```console
 $ echo $HOME
 /home/fabecassis
 
