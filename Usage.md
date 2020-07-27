@@ -90,3 +90,30 @@ Finally, you can use additional mount flags such as `ro` (read-only), to prevent
 $ srun --container-image ubuntu --container-mounts /tmp/config:/root/config:ro sh -c 'echo oops > /root/config'
 /usr/bin/sh: 1: cannot create /root/config: Read-only file system
 ```
+
+## --container-name
+This argument is used to save the state of the container filesystem, in order to reuse it across `srun` commands. This is similar to `docker run --name`, and it is used to run or install additional tools required by the application.
+```
+# The file utility is not installed by default.
+$ srun --container-image=ubuntu:20.04 which file
+srun: error: luna-0173: task 0: Exited with exit code 1
+
+# The following command creates a named container with the name "myubuntu", starting from the ubuntu 20.04 image.
+$ srun --container-image=ubuntu:20.04 --container-name=myubuntu sh -c 'apt-get update && apt-get install -y file'
+
+# Use the container filesystem created above, you don't need to specify --container-image anymore.
+$ srun --container-name=myubuntu which file
+/usr/bin/file
+```
+
+You can use `--container-name` if the container is running, in this case it will behave like `docker exec`. This is particularly useful on the login node of the cluster, to join a running container without having to ssh to the compute node:
+```
+# From a compute node, or inside a sbatch script
+$ srun --container-name=myapp --container-mounts /mnt:/data ./myapp
+
+# From the login node
+$ srun --jobid=432788 --container-name=myapp findmnt /data
+TARGET SOURCE               FSTYPE OPTIONS
+/data  /dev/nvme2n1p2[/mnt] ext4   rw,relatime,errors=remount-ro
+```
+As you will land in the same container, this approach can be used to debug or profile your app with gdb, perf_events, strace, etc.
