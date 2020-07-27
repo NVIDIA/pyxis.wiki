@@ -171,7 +171,7 @@ If you are root inside the container (see above section), the directory will be 
 ```console
 $ srun --container-image ubuntu --container-mount-home --container-remap-root sh -c 'echo $HOME ; ls $HOME'
 /root
-[...]
+...
 ```
 If your UID is unchanged inside the container, the directory will be mounted at the same location than the host:
 ```console
@@ -180,7 +180,7 @@ $ echo $HOME
 
 $ srun --container-image ubuntu --container-mount-home --no-container-remap-root sh -c 'echo $HOME ; ls $HOME'
 /home/fabecassis
-[...]
+...
 ```
 Mounting your home directory inside of the container is useful if you need to use code or configuration files (such as your `.bashrc`) stored outside of the container image. 
 
