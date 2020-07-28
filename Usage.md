@@ -190,7 +190,7 @@ There is a positive and negative form for this option, as the default behavior (
 These arguments control whether the entrypoint defined in the container image is executed (`ENTRYPOINT` in the Dockerfile).
 
 This is useful when the container image has an entrypoint that appends arguments to an existing binary. This is the pattern described as *"allowing that image to be run as though it was that command (and then use CMD as the default flags)"* in the [docker documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#entrypoint). When that's the case, pyxis will fail when starting the container, and then suggest to try with `--no-container-entrypoint`
-```
+```console
 $ srun --container-entrypoint --container-image myimage true
 pyxis: importing docker image ...
 pyxis: creating container filesystem ...
