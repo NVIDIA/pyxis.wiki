@@ -165,7 +165,7 @@ Being yourself inside the container is useful for applications that refuse to ru
 There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the pyxis configuration. The default behavior is to remap root, hence `--container-remap-root` is a no-op in this situation.
 
 ## --[no-]container-mount-home
-These arguments control whether the user's home directory should be mounted inside the container. This could also be achieved with `--container-mounts`.
+These arguments control whether the user's home directory should be mounted inside the container. This can also be achieved with `--container-mounts`.
 
 If you are root inside the container (see above section), the directory will be mounted to `/root`:
 ```console
@@ -175,9 +175,6 @@ $ srun --container-image ubuntu --container-mount-home --container-remap-root sh
 ```
 If your UID is unchanged inside the container, the directory will be mounted at the same location than the host:
 ```console
-$ echo $HOME
-/home/fabecassis
-
 $ srun --container-image ubuntu --container-mount-home --no-container-remap-root sh -c 'echo $HOME ; ls $HOME'
 /home/fabecassis
 ...
