@@ -185,3 +185,23 @@ $ srun --container-image ubuntu --container-mount-home --no-container-remap-root
 Mounting your home directory inside of the container is useful if you need to use code or configuration files (such as your `.bashrc`) stored outside of the container image. 
 
 There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the enroot setting [`ENROOT_MOUNT_HOME`](https://github.com/NVIDIA/enroot/blob/v3.1.0/doc/standard-hooks.md). Mounting the home directory by default can create problems (such as the user's `.bashrc` overriding environment variables from the container), so it is not recommended.
+
+## --[no-]container-entrypoint
+These arguments control whether the entrypoint defined in the container image is executed (`ENTRYPOINT` in the Dockerfile).
+
+This is useful when the container image has an entrypoint that appends arguments to an existing binary. This is the pattern described as *"allowing that image to be run as though it was that command (and then use CMD as the default flags)"* in the [docker documentation](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#entrypoint). When that's the case, pyxis will fail when starting the container, and then suggest to try with `--no-container-entrypoint`
+```
+$ srun --container-entrypoint --container-image myimage true
+pyxis: importing docker image ...
+pyxis: creating container filesystem ...
+pyxis: starting container ...
+slurmstepd: error: pyxis: container start failed with error code: 1
+slurmstepd: error: pyxis: printing contents of log file ...
+...
+slurmstepd: error: pyxis: couldn't start container
+slurmstepd: error: pyxis: if the image has an unusual entrypoint, try using --no-container-entrypoint
+```
+
+Entrypoints that follow the [**consistency recommendation**](https://github.com/docker-library/official-images#consistency) (only wrapping the execution of a command) of Docker Hub will work fine, so `--container-entrypoint` can be used to force the entrypoint to be executed. Some entrypoints serve a useful purpose such as injecting environment variables or preparing the container filesystem.
+
+There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the pyxis configuration. The default behavior is to **not** execute the entrypoint, hence `--no-container-entrypoint` is a no-op in this situation.
