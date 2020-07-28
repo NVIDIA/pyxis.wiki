@@ -202,6 +202,6 @@ slurmstepd: error: pyxis: couldn't start container
 slurmstepd: error: pyxis: if the image has an unusual entrypoint, try using --no-container-entrypoint
 ```
 
-Entrypoints that follow the [**consistency recommendation**](https://github.com/docker-library/official-images#consistency) (only wrapping the execution of a command) of Docker Hub will work fine, so `--container-entrypoint` can be used to force the entrypoint to be executed. Some entrypoints serve a useful purpose such as injecting environment variables or preparing the container filesystem.
+Entrypoints that follow the [**consistency recommendation**](https://github.com/docker-library/official-images#consistency) (only wrapping the execution of a command) of Docker Hub will work fine, so `--container-entrypoint` can be used to have the entrypoint executed. Some entrypoints serve a useful purpose such as injecting environment variables or preparing the container filesystem.
 
 There is a positive and negative form for this option, as the default behavior (when none of these arguments are used) depends on the pyxis configuration. The default behavior is to **not** execute the entrypoint, hence `--no-container-entrypoint` is a no-op in this situation.
