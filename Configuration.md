@@ -22,7 +22,7 @@ ENROOT_MOUNT_HOME n
 ENROOT_RESTRICT_DEV y
 ENROOT_ROOTFS_WRITABLE y
 ```
-* `ENROOT_RUNTIME_PATH` is the working directory for enroot, it is recommended to use a [`tmpfs`](https://en.wikipedia.org/wiki/Tmpfs).
+* `ENROOT_RUNTIME_PATH` is the working directory for enroot, it is recommended to use a [`tmpfs`](https://en.wikipedia.org/wiki/Tmpfs) (RAM).
 * `ENROOT_CACHE_PATH` is where docker layers are stored, it is recommended to use persistent local storage.
 * `ENROOT_DATA_PATH` is the directory where the filesystems of running containers are stored. If your compute nodes have sufficient memory, it is recommended to use a `tmpfs` for faster container start. Note that `/tmp` is not a `tmpfs` by default on Ubuntu, but that's the case on our cluster. 
 * `ENROOT_SQUASH_OPTIONS` controls the compression parameters for squashfs files.  
