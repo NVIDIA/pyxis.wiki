@@ -11,7 +11,7 @@ $ sudo cp /usr/share/enroot/hooks.d/50-slurm-pmi.sh /usr/share/enroot/hooks.d/50
 ```
 
 ## enroot configuration (example)
-Here is an example of an enroot configuration file:
+Here is an example of an enroot configuration file for a cluster:
 ```
 $ cat /etc/enroot/enroot.conf
 ENROOT_RUNTIME_PATH /run/enroot/user-$(id -u)
