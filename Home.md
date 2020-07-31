@@ -1,3 +1,9 @@
+## Documentation
+* Introduction (this page)
+* [Installation](https://github.com/NVIDIA/pyxis/wiki/Installation)
+* [Setup](https://github.com/NVIDIA/pyxis/wiki/Setup)
+* [Usage](https://github.com/NVIDIA/pyxis/wiki/Usage)
+
 ## What is pyxis?
 
 Pyxis is a SPANK plugin for the Slurm Workload Manager. It allows unprivileged cluster users to run containerized tasks through the `srun` command, providing an experience very similar to bare-metal jobs:
