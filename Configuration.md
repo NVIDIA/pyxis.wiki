@@ -12,7 +12,7 @@ $ sudo cp /usr/share/enroot/hooks.d/50-slurm-pmi.sh /usr/share/enroot/hooks.d/50
 
 ## enroot configuration (example)
 Here is an example of an enroot configuration file for a cluster:
-```
+```console
 $ cat /etc/enroot/enroot.conf
 ENROOT_RUNTIME_PATH /run/enroot/user-$(id -u)
 ENROOT_CACHE_PATH /raid/enroot-cache/group-$(id -g)
@@ -28,7 +28,7 @@ ENROOT_ROOTFS_WRITABLE y
 * `ENROOT_SQUASH_OPTIONS` controls the compression parameters for squashfs files.  
 In our case we disable compression since squashfs files are used only as an intermediate image format when importing a container image.
 * `ENROOT_MOUNT_HOME n` disables mounting the home directories of users by default in containers. It can still be mounted with [`--container-mount-home`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-mount-home)
-* `ENROOT_RESTRICT_DEV y` isolates device files inside the container by default. This is useful if you want to allow users to use `NVIDIA_VISIBLE_DEVICES` to only have some GPUs be accessible inside their containers.
+* `ENROOT_RESTRICT_DEV y` isolates device files inside the container by default. This is useful if you want to allow users to use `NVIDIA_VISIBLE_DEVICES` to only have a subset of all GPUs accessible inside their containers.
 * `ENROOT_ROOTFS_WRITABLE y` makes the containers writable by default, so that users can install additional packages if needed.
 
 ## Slurm configuration
@@ -41,8 +41,19 @@ PlugStackConfig=/etc/slurm/plugstack.conf
 
 ## Slurm prolog/epilog
 Depending on your enroot configuration, you might need a custom Slurm prolog to ensure that the configured enroot directories are available.
-
 For instance, here is a template for a Slurm prolog script that creates and set permissions for the enroot directories:  
 https://github.com/NVIDIA/deepops/blob/20.06/roles/slurm-perf/templates/etc/slurm/prolog.d/50-all-enroot-dirs
 
+In addition, it is recommended to add an epilog script that cleans up `ENROOT_RUNTIME_PATH`, `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by containers is reclaimed.
+
 ## Slurm plugstack configuration
+Pyxis has currently 3 arguments that can be modified in the Slurm plugstack configuration:
+* `runtime_path` is similar to `ENROOT_RUNTIME_PATH`, it is where pyxis stores temporary squashfs images when importing a docker image. It is recommended to use a `tmpfs` if your systems have sufficient memory.
+* `remap_root` controls whether a user will see themselves as UID 0 (root) or their usual UID inside the container. See [`--no-container-remap-root`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-remap-root)
+* `execute_entrypoint` controls whether the entrypoint defined in the container image is executed when pyxis starts the container. See [`--no-container-entrypoint`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-entrypoint).
+
+If no arguments are specified in the plugstack configuration, the default values are equivalent too:
+```console
+$ cat /etc/slurm/plugstack.conf.d/pyxis.conf 
+required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0
+```
