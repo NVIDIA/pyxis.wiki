@@ -1,6 +1,6 @@
 ## enroot configuration
 
-Pyxis is using the enroot container utility, and relies on the enroot system configuration for most of its behavior. The system administrator should therefore customize this configuration for their cluster. This is achieved by setting environment variables and enabling or disabling hooks:
+Pyxis is using the enroot container utility, and relies on the enroot system configuration for most of its behavior. The system administrator should therefore customize this enroot for their clusters. This is achieved by setting environment variables and enabling or disabling hooks:
 * [enroot configuration](https://github.com/NVIDIA/enroot/blob/v3.1.0/doc/configuration.md)
 * [enroot standard hooks](https://github.com/NVIDIA/enroot/blob/master/doc/standard-hooks.md)
 * [enroot extra hooks](https://github.com/NVIDIA/enroot/tree/v3.1.0/conf/hooks/extra) for PMIx and PyTorch multi-node support.
