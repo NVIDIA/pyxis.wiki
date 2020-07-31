@@ -4,8 +4,6 @@ Pyxis is using the enroot container utility, and relies on the enroot system con
 * [enroot configuration](https://github.com/NVIDIA/enroot/blob/v3.1.0/doc/configuration.md)
 * [enroot standard hooks](https://github.com/NVIDIA/enroot/blob/master/doc/standard-hooks.md)
 
-Pyxis and enroot can be used with exclusive (`OverSubscribe=EXCLUSIVE`) or shared node access in Slurm. It is simpler to start with a setup using exclusive node access.
-
 ## enroot configuration (example)
 Here is an example of an enroot configuration file:
 ```
@@ -26,6 +24,14 @@ In our case we disable compression since squashfs files are used only as an inte
 * `ENROOT_MOUNT_HOME n` disables mounting the home directories of users by default in containers. It can still be mounted with [`--container-mount-home`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-mount-home)
 * `ENROOT_RESTRICT_DEV y` isolates device files inside the container by default. This is useful if you want to allow users to use `NVIDIA_VISIBLE_DEVICES` to only have some GPUs be accessible inside their containers.
 * `ENROOT_ROOTFS_WRITABLE y` makes the containers writable by default, so that users can install additional packages if needed.
+
+## Slurm configuration
+Pyxis and enroot can be used with exclusive (`OverSubscribe=EXCLUSIVE`) or shared node access in Slurm. It is simpler to start with a setup using exclusive node access.
+
+The default value of `PlugStackConfig` should work fine if you follow the [installation steps](https://github.com/NVIDIA/pyxis/wiki/Installation), but you might want to set it explicitly if you run other plugins, see [bug 9081](https://bugs.schedmd.com/show_bug.cgi?id=9081):
+```
+PlugStackConfig=/etc/slurm/plugstack.conf 
+```
 
 ## Slurm prolog/epilog
 
