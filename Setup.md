@@ -39,12 +39,13 @@ The default value of `PlugStackConfig` should work fine if you follow the [insta
 PlugStackConfig=/etc/slurm/plugstack.conf 
 ```
 
-## Slurm prolog/epilog
+## Slurm prolog
 Depending on your enroot configuration, you might need a custom Slurm prolog to ensure that the configured enroot directories are available.
 For instance, here is a template for a Slurm prolog script that creates and set permissions for the enroot directories:  
 https://github.com/NVIDIA/deepops/blob/20.06/roles/slurm-perf/templates/etc/slurm/prolog.d/50-all-enroot-dirs
 
-In addition, it is recommended to add an epilog script that cleans up `ENROOT_RUNTIME_PATH`, `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by containers is reclaimed.
+## Slurm epilog
+Unnamed containers are removed automatically at the end of a job step, but [named containers](https://github.com/NVIDIA/pyxis/wiki/Usage#--container-name) are not removed automatically. It is recommended to add a Slurm epilog script that cleans up `ENROOT_RUNTIME_PATH` and `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by all containers is reclaimed. 
 
 ## Slurm plugstack configuration
 Pyxis has currently 3 arguments that can be modified in the Slurm plugstack configuration:
