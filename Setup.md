@@ -42,7 +42,7 @@ PlugStackConfig=/etc/slurm/plugstack.conf
 ## Slurm prolog
 Depending on your enroot configuration, you might need a custom Slurm prolog to ensure that the configured enroot directories are available.
 For instance, here is a template for a Slurm prolog script that creates and set permissions for the enroot directories:  
-https://github.com/NVIDIA/deepops/blob/3273a31978db173cbaa28790852b2495d329b511/roles/slurm/templates/etc/slurm/prolog.d/50-all-enroot-dirs
+https://github.com/NVIDIA/deepops/blob/20.08/roles/slurm/templates/etc/slurm/prolog.d/50-all-enroot-dirs
 
 ## Slurm epilog
 Unnamed containers are removed automatically at the end of a job step, but [named containers](https://github.com/NVIDIA/pyxis/wiki/Usage#--container-name) are not removed automatically. It is recommended to add a Slurm epilog script that cleans up `ENROOT_RUNTIME_PATH` and `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by all containers is reclaimed. 
