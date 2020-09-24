@@ -56,6 +56,11 @@ The default value of `PlugStackConfig` should work fine if you follow the [insta
 PlugStackConfig=/etc/slurm/plugstack.conf 
 ```
 
+To simplify running multi-node jobs with [PMIx](https://slurm.schedmd.com/mpi_guide.html), you can set the following to remove the need for adding `--mpi=pmix` to `srun` commands:
+```
+MpiDefault=pmix
+```
+
 ## Slurm prolog
 Depending on your enroot configuration, you might need a custom Slurm prolog to ensure that the configured enroot directories are available.
 For instance, here is a template for a Slurm prolog script that creates and set permissions for the enroot directories:  
