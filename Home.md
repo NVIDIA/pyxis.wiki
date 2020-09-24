@@ -3,6 +3,7 @@
 1. [Installation](https://github.com/NVIDIA/pyxis/wiki/Installation)
 1. [Setup](https://github.com/NVIDIA/pyxis/wiki/Setup)
 1. [Usage](https://github.com/NVIDIA/pyxis/wiki/Usage)
+1. [Frequently asked questions](https://github.com/NVIDIA/pyxis/wiki/Frequently-asked-questions)
 
 ## What is pyxis?
 
