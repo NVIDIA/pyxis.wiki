@@ -31,6 +31,23 @@ In our case we disable compression since squashfs files are used only as an inte
 * `ENROOT_RESTRICT_DEV y` isolates device files inside the container by default. This is useful if you want to allow users to use `NVIDIA_VISIBLE_DEVICES` to only have a subset of all GPUs accessible inside their containers.
 * `ENROOT_ROOTFS_WRITABLE y` makes the containers writable by default, so that users can install additional packages if needed.
 
+## Slurmd configuration
+If [PMIx](https://slurm.schedmd.com/mpi_guide.html) works when running bare-metal jobs but not when using pyxis, try tweaking your PMIx configuration for slurmd through systemd:
+```
+# cat /etc/systemd/system/slurmd.service
+[...]
+[Service]
+Type=forking
+EnvironmentFile=-/etc/default/slurmd
+[...]
+
+# cat /etc/default/slurmd
+PMIX_MCA_ptl=^usock
+PMIX_MCA_psec=none
+PMIX_SYSTEM_TMPDIR=/var/empty
+PMIX_MCA_gds=hash
+```
+
 ## Slurm configuration
 Pyxis and enroot can be used with exclusive (`OverSubscribe=EXCLUSIVE`) or shared node access in Slurm. It is simpler to start with a setup using exclusive node access.
 
