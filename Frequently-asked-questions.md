@@ -13,7 +13,7 @@ Instead, you can save the container state with `--container-name` and then do mu
 $ srun --pty bash
 
 # Now on a compute node
-$ srun --mpi=pmix --container-name=tf --container-image=tensorflow bash -c 'apt-get update && apt-get install -y ...'
+$ srun --container-name=tf --container-image=tensorflow bash -c 'apt-get update && apt-get install -y ...'
 $ srun --mpi=pmix --container-name=tf mpiapp1 ....
 $ srun --mpi=pmix --container-name=tf mpiapp2 ....
 ```
