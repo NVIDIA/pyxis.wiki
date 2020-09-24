@@ -32,7 +32,7 @@ In our case we disable compression since squashfs files are used only as an inte
 * `ENROOT_ROOTFS_WRITABLE y` makes the containers writable by default, so that users can install additional packages if needed.
 
 ## Slurmd configuration
-If [PMIx](https://slurm.schedmd.com/mpi_guide.html) works when running bare-metal jobs but not when using pyxis, try tweaking your PMIx configuration for slurmd through systemd:
+If [PMIx](https://slurm.schedmd.com/mpi_guide.html) works when running bare-metal jobs but not when using pyxis, try tweaking your PMIx configuration through systemd:
 ```
 # cat /etc/systemd/system/slurmd.service
 [...]
