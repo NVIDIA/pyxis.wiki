@@ -10,9 +10,7 @@ Under a PMIx allocation, i.e. `srun --mpi=pmix`, you can only do a single `MPI_I
 Instead, you can save the container state with `--container-name` and then do multiple invocations of `srun`, one for each MPI application:
 ```
 # From the login-node:
-$ srun --pty bash
-
-# Now on a compute node
+$ salloc -N2
 $ srun --container-name=tf --container-image=tensorflow bash -c 'apt-get update && apt-get install -y ...'
 $ srun --mpi=pmix --container-name=tf mpiapp1 ....
 $ srun --mpi=pmix --container-name=tf mpiapp2 ....
