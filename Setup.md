@@ -47,6 +47,7 @@ PMIX_MCA_psec=none
 PMIX_SYSTEM_TMPDIR=/var/empty
 PMIX_MCA_gds=hash
 ```
+Please note that setting `PMIX_MCA_psec=none` might detrimental to security in a multi-tenant Slurm cluster.
 
 ## Slurm configuration
 Pyxis and enroot can be used with exclusive (`OverSubscribe=EXCLUSIVE`) or shared node access in Slurm. It is simpler to start with a setup using exclusive node access.
