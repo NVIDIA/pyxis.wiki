@@ -17,7 +17,7 @@ $ srun --mpi=pmix --container-name=tf mpiapp2 ....
 ```
 
 #### Are there any known limitations when using PMIx under Slurm?
-Under a PMIx allocation, you can only do a single `MPI_Init` (see [above](https://github.com/NVIDIA/pyxis/wiki/Frequently-asked-questions/_edit#mpi_init-sometimes-fails-under-pmix)).  
+Under a PMIx allocation, you can only do a single `MPI_Init` (see [above](https://github.com/NVIDIA/pyxis/wiki/Frequently-asked-questions#why-is-mpi_init-sometimes-failing-under-pmix)).  
 In addition, `MPI_Comm_spawn` is known to not be available with PMIx and Slurm.
 
 #### Why am I not seeing the pyxis output when using `srun`?
