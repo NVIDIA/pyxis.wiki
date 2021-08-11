@@ -76,9 +76,10 @@ Pyxis has currently 4 arguments that can be modified in the Slurm plugstack conf
 * `remap_root` controls whether a user will see themselves as UID 0 (root) or their usual UID inside the container. See [`--no-container-remap-root`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-remap-root)
 * `execute_entrypoint` controls whether the entrypoint defined in the container image is executed when pyxis starts the container. See [`--no-container-entrypoint`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-entrypoint).
 * `container_scope`, controls whether named containers persist across Slurm jobs. When set to the value `job`, pyxis will automatically cleanup named containers in the job epilog. When set to `global` (default), named containers can be reused by future jobs, unless they are manually removed by a custom Slurm epilog script.
+* `sbatch_support` controls whether the pyxis command-line arguments are available for use for `sbatch` and `salloc`. This feature can be disabled since it is tricky to get `srun` to work correctly inside a `sbatch` script running inside a container image.
 
 If no arguments are specified in the plugstack configuration, the default values are equivalent too:
 ```console
 $ cat /etc/slurm/plugstack.conf.d/pyxis.conf 
-required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0 container_scope=global
+required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0 container_scope=global sbatch_support=1
 ```
