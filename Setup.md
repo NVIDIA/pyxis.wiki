@@ -73,7 +73,7 @@ Unnamed containers are removed automatically at the end of a job step, but [name
 ## Slurm plugstack configuration
 Pyxis has currently 4 arguments that can be modified in the Slurm plugstack configuration:
 * `runtime_path` is similar to `ENROOT_RUNTIME_PATH`, it is where pyxis stores temporary squashfs images when importing a docker image. It is recommended to use a `tmpfs` if your systems have sufficient memory.
-* `remap_root` controls whether a user will see themselves as UID 0 (root) or their usual UID inside the container. See [`--no-container-remap-root`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-remap-root)
+* `remap_root` controls whether a user will see themselves as UID 0 (root) or their usual UID inside the container. See [`--no-container-remap-root`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-remap-root). **Removed in pyxis 0.12**
 * `execute_entrypoint` controls whether the entrypoint defined in the container image is executed when pyxis starts the container. See [`--no-container-entrypoint`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-entrypoint).
 * `container_scope`, controls whether named containers persist across Slurm jobs. When set to the value `job`, pyxis will automatically cleanup named containers in the job epilog. When set to `global` (default), named containers can be reused by future jobs, unless they are manually removed by a custom Slurm epilog script.
 * `sbatch_support` controls whether the pyxis command-line arguments are available for use for `sbatch` and `salloc`. This feature can be disabled since it is tricky to get `srun` to work correctly inside a `sbatch` script running inside a container image.
