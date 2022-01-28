@@ -42,6 +42,8 @@ $ srun --help
       --no-container-entrypoint
                               [pyxis] do not execute the entrypoint from the
                               container image
+      --container-writable    [pyxis] make the container filesystem writable
+      --container-readonly    [pyxis] make the container filesystem read-only
 ```
 
 ## --container-image
