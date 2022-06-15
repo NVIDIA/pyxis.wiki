@@ -71,7 +71,7 @@ https://github.com/NVIDIA/deepops/blob/20.08/roles/slurm/templates/etc/slurm/pro
 Unnamed containers are removed automatically at the end of a job step, but [named containers](https://github.com/NVIDIA/pyxis/wiki/Usage#--container-name) are not removed automatically. It is recommended to add a Slurm epilog script that cleans up `ENROOT_RUNTIME_PATH` and `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by all containers is reclaimed. 
 
 ## Slurm plugstack configuration
-Pyxis has currently 4 arguments that can be modified in the Slurm plugstack configuration:
+Pyxis has currently 5 arguments that can be modified in the Slurm plugstack configuration:
 * `runtime_path` is similar to `ENROOT_RUNTIME_PATH`, it is where pyxis stores temporary squashfs images when importing a docker image. It is recommended to use a `tmpfs` if your systems have sufficient memory.
 * `remap_root` controls whether a user will see themselves as UID 0 (root) or their usual UID inside the container. See [`--no-container-remap-root`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-remap-root). **Removed in pyxis 0.12**
 * `execute_entrypoint` controls whether the entrypoint defined in the container image is executed when pyxis starts the container. See [`--no-container-entrypoint`](https://github.com/NVIDIA/pyxis/wiki/Usage#--no-container-entrypoint).
