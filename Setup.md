@@ -78,7 +78,7 @@ Pyxis has currently 5 arguments that can be modified in the Slurm plugstack conf
 * `container_scope`, controls whether named containers persist across Slurm jobs. When set to the value `job`, pyxis will automatically cleanup named containers in the job epilog. When set to `global` , named containers can be reused by future jobs, unless they are manually removed by a custom Slurm epilog script.
 * `sbatch_support` controls whether the pyxis command-line arguments are available for use for `sbatch` and `salloc`. This feature can be disabled since it is tricky to get `srun` to work correctly inside a `sbatch` script running inside a container image.
 
-If no arguments are specified in the plugstack configuration, until pyxis 0.15 (included), the default values are equivalent to:
+If no arguments are specified in the plugstack configuration, up to pyxis 0.15 (included), the default values are equivalent to:
 ```console
 $ cat /etc/slurm/plugstack.conf.d/pyxis.conf 
 required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0 container_scope=global sbatch_support=1
