@@ -68,7 +68,7 @@ For instance, here is a template for a Slurm prolog script that creates and set 
 https://github.com/NVIDIA/deepops/blob/20.08/roles/slurm/templates/etc/slurm/prolog.d/50-all-enroot-dirs
 
 ## Slurm epilog
-Unnamed containers are removed automatically at the end of a job step, but [named containers](https://github.com/NVIDIA/pyxis/wiki/Usage#--container-name) are not removed automatically. It is recommended to add a Slurm epilog script that cleans up `ENROOT_RUNTIME_PATH` and `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by all containers is reclaimed. 
+When using [`container_scope=global`](https://github.com/NVIDIA/pyxis/wiki/Setup#slurm-plugstack-configuration) in the configuration, [named containers](https://github.com/NVIDIA/pyxis/wiki/Usage#--container-name) are not removed automatically at the end of a job. The cleanup can be performed by a Slurm epilog script that cleans up `ENROOT_RUNTIME_PATH` and `ENROOT_DATA_PATH` after a job completes, to make sure the storage used by all containers is reclaimed. 
 
 ## Slurm plugstack configuration
 Pyxis has currently 5 arguments that can be modified in the Slurm plugstack configuration:
