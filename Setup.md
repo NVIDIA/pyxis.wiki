@@ -81,11 +81,11 @@ Pyxis has currently 5 arguments that can be modified in the Slurm plugstack conf
 If no arguments are specified in the plugstack configuration, up to pyxis 0.15 (included), the default values are equivalent to:
 ```console
 $ cat /etc/slurm/plugstack.conf.d/pyxis.conf 
-required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0 container_scope=global sbatch_support=1
+required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis execute_entrypoint=0 container_scope=global sbatch_support=1
 ```
 
 After pyxis 0.15, the default values are equivalent to:
 ```console
 $ cat /etc/slurm/plugstack.conf.d/pyxis.conf 
-required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis remap_root=1 execute_entrypoint=0 container_scope=job sbatch_support=1
+required /usr/local/lib/slurm/spank_pyxis.so runtime_path=/run/pyxis execute_entrypoint=0 container_scope=job sbatch_support=1
 ```
