@@ -30,7 +30,7 @@ You can do `sbatch --container-image` with pyxis 0.12. It will run the sbatch sc
 Enroot does not create a [network namespace](https://man7.org/linux/man-pages/man7/network_namespaces.7.html) for the container, so you don't need to "publish" ports like with Docker, it's no different than running outside the container or `--network=host`, but as a user you won't be able to listen on privileged ports (ports 1 to 1023 by default)
 
 ### Why am I getting errors when using the `--export` argument of Slurm?
-For example, with the `ENROOT_RUNTIME_PATH ${XDG_RUNTIME_DIR}/enroot` in `enroot.conf`:
+For example, with `ENROOT_RUNTIME_PATH ${XDG_RUNTIME_DIR}/enroot` in `enroot.conf`:
 ```console
 $ srun --export NVIDIA_VISIBLE_DEVICES=0 --container-image nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi -L
 pyxis: importing docker image: nvidia/cuda:12.4.1-base-ubuntu22.04
