@@ -123,8 +123,7 @@ If the container is running, `--container-name` will behave like `docker exec`. 
 $ srun --container-name=myapp --container-mounts /mnt:/data ./myapp
 
 # From the login node
-$ export SLURM_OVERLAP=1 # when using Slurm 20.11
-$ srun --jobid=432788 --container-name=myapp findmnt /data
+$ srun --overlap --jobid=432788 --container-name=myapp findmnt /data
 TARGET SOURCE               FSTYPE OPTIONS
 /data  /dev/nvme2n1p2[/mnt] ext4   rw,relatime,errors=remount-ro
 ```
