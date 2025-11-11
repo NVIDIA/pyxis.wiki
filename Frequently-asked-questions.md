@@ -2,7 +2,7 @@
 Check the [Slurm MPI Users Guide](https://slurm.schedmd.com/mpi_guide.html), Slurm is responsible for launching the tasks and `mpirun` is not needed.
 
 #### How do I configure pyxis for multi-node workloads through [PMIx](https://slurm.schedmd.com/mpi_guide.html)?
-Make sure you configure enroot with the extra PMIx hook, as described in [enroot configuration](https://github.com/NVIDIA/pyxis/wiki/Setup#enroot-configuration). It it doesn't work, check [slurmd configuration](https://github.com/NVIDIA/pyxis/wiki/Setup#slurmd-configuration)
+Make sure you configure enroot with the extra PMIx hook, as described in [enroot configuration](Setup#enroot-configuration). It it doesn't work, check [slurmd configuration](Setup#slurmd-configuration)
 
 #### Why is `MPI_Init` sometimes failing under PMIx?
 Under a PMIx allocation, i.e. `srun --mpi=pmix`, you can only do a single `MPI_Init`. In other words, you can't have `srun` execute a script that launches multiple MPI applications in sequence.
@@ -17,8 +17,16 @@ $ srun --mpi=pmix --container-name=tf mpiapp2 ....
 ```
 
 #### Are there any known limitations when using PMIx under Slurm?
-Under a PMIx allocation, you can only do a single `MPI_Init` (see [above](https://github.com/NVIDIA/pyxis/wiki/Frequently-asked-questions#why-is-mpi_init-sometimes-failing-under-pmix)).  
+Under a PMIx allocation, you can only do a single `MPI_Init` (see [above](#why-is-mpi_init-sometimes-failing-under-pmix)).
 In addition, `MPI_Comm_spawn` is known to not be available with PMIx and Slurm.
+
+#### Does pyxis support PMI2 for MPI applications?
+Yes, pyxis automatically supports PMI2 alongside PMIx. When using `--mpi=pmi2` with Slurm, pyxis will:
+- Preserve the `PMI_FD` file descriptor for PMI communication
+- Maintain PMI environment variables (`PMI_RANK`, `PMI_SIZE`, etc.)
+- Enable the enroot PMI hook (if configured) which sets up the necessary environment
+
+To enable PMI2 support, make sure the enroot PMI hook is installed as described in [enroot configuration](Setup#enroot-configuration). Note that the enroot PMI hook (50-slurm-pmi.sh) supports both PMI2 and PMIx.
 
 #### Why am I not seeing the pyxis output when using `srun`?
 This is a known issue in older versions of Slurm when using `srun --pty`. We recommend using at least Slurm 20.02.5 and pyxis 0.8.1 to solve this problem.
