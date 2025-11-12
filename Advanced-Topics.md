@@ -55,7 +55,7 @@ Striping](https://wiki.lustre.org/Configuring_Lustre_File_Striping) on
 the target folder to increase performance for reads and writes.
 
 For example, to stripe across all available OSTs, run this command
-before populating the folder wit squashfs files:
+before populating the folder with squashfs files:
 ```console
 $ lfs setstripe -c -1 /lustre/containers
 ```
