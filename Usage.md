@@ -393,7 +393,7 @@ This is useful for installing additional packages at runtime or applications tha
 
 Note that changes are temporary unless you use `--container-save` or `--container-name` to persist the container state.
 
-### --container-readonly
+## --container-readonly
 **Note**: when not using `--container-writable` / `--contaienr-readonly`, the default behavior depends on the enroot configuration setting `ENROOT_ROOTFS_WRITABLE`.
 
 Makes the container filesystem read-only:
