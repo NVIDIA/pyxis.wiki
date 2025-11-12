@@ -47,6 +47,19 @@ often **faster** to import because the bottleneck is I/O, not the CPU.
 A smaller image means less I/O to perform, so the import is often
 faster with an image compressed with zstd.
 
+## Lustre tuning
+
+If you store squashfs files on a Lustre filesystem, it is often useful
+to configure [Lustre File
+Striping](https://wiki.lustre.org/Configuring_Lustre_File_Striping) on
+the target folder to increase performance for reads and writes.
+
+For example, to stripe across all available OSTs, run this command
+before populating the folder wit squashfs files:
+```console
+$ lfs setstripe -c -1 /lustre/containers
+```
+
 ## Synchronizing application startup for multi-node jobs
 
 For large multi-node jobs, the application will likely start executing
