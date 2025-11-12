@@ -82,12 +82,13 @@ This allows PyTorch distributed training to work seamlessly with Slurm without a
 ## Multi-Task Container Coordination
 
 When running multi-task jobs (e.g., `srun -n 8`):
-1. The first task creates all namespaces and starts the container
-1. Subsequent tasks join the existing namespaces using `setns()`
+1. The first task creates all namespaces and starts the container (as a result, the container image is imported only once per node).
+1. Subsequent tasks join the existing namespaces using `setns(2)`
 1. Namespace file descriptors are preserved in `/proc/PID/ns/`
 1. All tasks share the same filesystem view and mounts
 
-This approach ensures consistent container behavior across all tasks on a node.
+This is different from running `srun -n 8 enroot start ubuntu`, which
+would create 8 separate container instances on one node.
 
 ## Seccomp Filter
 
