@@ -185,11 +185,11 @@ $ srun --container-image ubuntu --container-mounts /tmp/config:/root/config:ro s
 /usr/bin/sh: 1: cannot create /root/config: Read-only file system
 ```
 
-### Mount Flags
+### Flags
 
 In addition to regular bind mounts, pyxis supports special mount types:
 
-#### tmpfs Mounts
+#### tmpfs
 Create a temporary filesystem in memory at a specific location inside the container:
 ```console
 $ srun --container-image ubuntu:24.04 --container-mounts tmpfs:/tmp df -h /tmp
@@ -202,7 +202,7 @@ You can specify tmpfs-specific options, such as huge page support:
 $ srun --container-image ubuntu:24.04 --container-mounts tmpfs:/tmp:huge=within_size df -h /tmp
 ```
 
-#### umount Operations
+#### umount
 Remove existing mounts from inside the container:
 ```console
 $ srun --container-image=ubuntu:24.04 findmnt /sys
@@ -245,7 +245,7 @@ TARGET SOURCE               FSTYPE OPTIONS
 ```
 As you will land in the same container, this approach can be used to debug or profile your app with gdb, perf_events, strace, etc.
 
-### Container Name Flags
+### Flags
 The `--container-name` argument supports optional flags to control container creation behavior:
 ```
 --container-name=NAME[:FLAGS]
