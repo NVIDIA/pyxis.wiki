@@ -380,11 +380,6 @@ $ CUDA_VERSION=42.0.0 srun --container-image=nvidia/cuda:12.9.1-base-ubuntu24.04
 42.0.0
 ```
 
-## --container-writable / --container-readonly
-These arguments control whether the container filesystem is writable or read-only.
-
-By default, the writability depends on the enroot configuration setting `ENROOT_ROOTFS_WRITABLE`. These flags allow you to override that default on a per-job basis.
-
 ## --container-writable
 **Note**: when not using `--container-writable` / `--contaienr-readonly`, the default behavior depends on the enroot configuration setting `ENROOT_ROOTFS_WRITABLE`.
 
