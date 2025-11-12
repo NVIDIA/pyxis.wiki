@@ -10,7 +10,7 @@ $ srun --container-image=/lustre/containers/pytorch.sqsh bash -c 'echo ${NVIDIA_
 25.09
 ```
 
-The efficiency of this approach depends compared to always pulling
+The efficiency of this approach compared to always pulling
 from the registry depends on many variables:
 - The speed of your shared filesystem on your cluster.
 - The speed of your connection to the registry.
@@ -44,13 +44,15 @@ $ ls -lh /lustre/containers/
 
 Despite requiring CPU cycles to decompress, compressed images are
 often **faster** to import because the bottleneck is I/O, not the CPU.
+A smaller image means less I/O to perform, so the import is often
+faster with an image compressed with zstd.
 
 ## Synchronizing application startup for multi-node jobs
 
 For large multi-node jobs, the application will likely start executing
 at a different time on each node, as it depends on the state of the
 local enroot cache. This can cause issues for applications that try to
-establish connections across all ranks and only use retry for a short
+establish connections across all ranks and only retry for a short
 period of time.
 
 For this case, it is recommended to pre-create the container
