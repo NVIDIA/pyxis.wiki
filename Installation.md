@@ -5,6 +5,15 @@
 
 You can check the enroot requirements here: https://github.com/NVIDIA/enroot/blob/v3.1.0/doc/requirements.md
 
+## Supported Architectures
+
+Pyxis supports the following CPU architectures:
+
+| Architecture | Support Level |
+|-------------|---------------|
+| **x86_64** (AMD64) | ✓ Full support |
+| **aarch64** (ARM64) | ✓ Full support |
+
 ## Installation
 Prebuilt packages are not provided. Building the plugin from sources requires the Slurm development headers to be installed (e.g. `libslurm-dev`).
 
