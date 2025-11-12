@@ -16,6 +16,8 @@ from the registry depends on many variables:
 - The speed of your connection to the registry.
 - Whether container layers are already cached locally by enroot (in `ENROOT_CACHE_PATH`).
 
+You can also transfer this squashfs file to a different cluster to reuse it.
+
 ## Compressing squashfs files
 
 When creating reusable squashfs files, the compression settings can significantly impact both file size and import performance.
