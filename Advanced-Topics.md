@@ -23,17 +23,17 @@ You can also transfer this squashfs file to a different cluster to reuse it.
 When creating reusable squashfs files, the compression settings can significantly impact both file size and import performance.
 
 For temporary squashfs images, for example when **not** using
-`enroot load`, disabling compression is the recommended
+`use_enroot_load=1`, disabling compression is the recommended
 approach, and it is generally set as the cluster default in
 `/etc/enroot/enroot.conf`:
 ```
-ENROOT_SQUASH_OPTIONS -noI -noD -noF -noX -no-duplicates
+ENROOT_SQUASH_OPTIONS -noI -noD -noF -noX -no-duplicates -exit-on-error
 ```
 
 For images stored on shared filesystems that will be reused many
 times, it is recommended to use compression:
 ```console
-$ ENROOT_SQUASH_OPTIONS="-comp zstd -Xcompression-level 3 -b 1M" \
+$ ENROOT_SQUASH_OPTIONS="-comp zstd -Xcompression-level 3 -b 1M -exit-on-error" \
   srun --container-save=/lustre/containers/compressed.sqsh --container-image=nvcr.io/nvidia/pytorch:25.09-py3 true
 ```
 
