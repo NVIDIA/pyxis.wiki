@@ -17,7 +17,7 @@ $ cat /etc/enroot/enroot.conf
 ENROOT_RUNTIME_PATH /run/enroot/user-$(id -u)
 ENROOT_CACHE_PATH /raid/enroot-cache/group-$(id -g)
 ENROOT_DATA_PATH /tmp/enroot-data/user-$(id -u)
-ENROOT_SQUASH_OPTIONS -noI -noD -noF -noX -no-duplicates
+ENROOT_SQUASH_OPTIONS -comp zstd -Xcompression-level 3 -b 1M -exit-on-error
 ENROOT_MOUNT_HOME n
 ENROOT_RESTRICT_DEV y
 ENROOT_ROOTFS_WRITABLE y
