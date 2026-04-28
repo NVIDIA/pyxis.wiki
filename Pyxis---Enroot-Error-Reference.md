@@ -1,14 +1,3 @@
-This is a catalog of pyxis and enroot failure modes observed in production, with
-diagnostic log signatures and root-cause guidance. Use this to triage `srun
---container-image=...` failures and identify whether the fix lives on the
-user side (job submission) or the cluster-operator side (node / admin
-configuration).
-
-Each entry gives a representative log signature, a brief explanation of what
-causes it, and where the fix typically lives. Where a single signature can
-have either a user cause or a cluster cause, the entry says so explicitly.
-
-
 ## Enroot hook failures
 
 ### `98-nvidia.sh` hook failed (generic umbrella)
