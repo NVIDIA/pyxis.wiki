@@ -237,7 +237,7 @@ registry-side or proxy-side bug.
 
 **Owner:** cluster / registry operator.
 
-### curl tunnel / network failure (errno 56)
+### curl tunnel / network failure (error 56)
 
 ```
 $ srun --container-image=docker:/alpine true    # single slash parses as hostname "alpine"
@@ -283,7 +283,7 @@ cache subdirectory) and retry.
 **Owner:** typically cluster-side cache hygiene; occasionally user-side
 when the user controls the cache directory.
 
-### curl transfer timeout (errno 28)
+### curl transfer timeout (error 28)
 
 ```
 error: pyxis:    curl: (28) Operation timed out after 1200000 milliseconds with 1510260015 out of 10371127195 bytes received
@@ -298,7 +298,7 @@ increase the timeout or use a smaller image.
 
 **Owner:** either. Use the throughput estimate to decide.
 
-### curl empty reply from server (errno 52)
+### curl empty reply from server (error 52)
 
 ```
 slurmstepd: error: pyxis:     curl: (52) Empty reply from server
@@ -310,7 +310,7 @@ connection mid-request, etc. User action cannot produce this.
 
 **Owner:** cluster / registry operator.
 
-### DNS resolution failure (errno 6)
+### DNS resolution failure (error 6)
 
 ```
 slurmstepd: error: pyxis:     curl: (6) Could not resolve host: registry-1.docker.io
