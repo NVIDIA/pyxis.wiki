@@ -470,8 +470,8 @@ During extraction, unsquashfs's `dir_scan` cannot create a directory in the
 destination tree. Distinct from the pre-extraction `mkdir` permission error
 (different phase) and from the disk-full write error (different errno).
 
-**Owner:** depends on the captured path (user-managed `/home/*`, `/lustre/*`
-versus admin-managed system path).
+**Owner:** depends on the captured path (user-managed might be `/home/*`, `/lustre/*`
+versus admin-managed system path like `/raid/*`).
 
 ### unsquashfs killed by OOM during extraction
 
