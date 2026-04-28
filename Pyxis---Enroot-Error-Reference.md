@@ -8,7 +8,6 @@ Each entry gives a representative log signature, a brief explanation of what
 causes it, and where the fix typically lives. Where a single signature can
 have either a user cause or a cluster cause, the entry says so explicitly.
 
----
 
 ## Enroot hook failures
 
