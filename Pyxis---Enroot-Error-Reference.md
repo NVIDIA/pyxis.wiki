@@ -1,4 +1,4 @@
-This is a catalogue of pyxis and enroot failure modes observed in production, with
+This is a catalog of pyxis and enroot failure modes observed in production, with
 diagnostic log signatures and root-cause guidance. Use this to triage `srun
 --container-image=...` failures and identify whether the fix lives on the
 user side (job submission) or the cluster-operator side (node / admin
