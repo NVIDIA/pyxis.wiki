@@ -381,18 +381,6 @@ not cleaned up).
 
 **Owner:** cluster operator.
 
-### Enroot mount failure (user directory)
-
-```
-$ srun --container-image=docker://alpine --container-mounts=/home/$USER/doesnotexist:/mnt true
-
-error: pyxis:     enroot-mount: failed to mount: /home/<user>/doesnotexist at /tmp/enroot-data/.../mnt: No such file or directory
-```
-
-User-provided bind-mount source does not exist or is inaccessible.
-
-**Owner:** user.
-
 ### Enroot mount path not found
 
 ```
@@ -401,7 +389,6 @@ $ srun --container-image=docker://alpine --container-mounts=/tmp/doesnotexist:/m
 error: pyxis:     enroot-mount: failed to mount: /tmp/doesnotexist at /tmp/enroot-data/.../mnt/x: No such file or directory
 ```
 
-Same shape as the previous case but for non-home paths (`/tmp/`, etc.).
 Pyxis's own pre-check (`--container-mounts: source path does not exist`)
 catches some of these earlier; the runtime enroot-mount failure catches
 the rest.
