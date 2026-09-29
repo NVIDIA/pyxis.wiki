@@ -545,10 +545,10 @@ error: pyxis:     Write on output file failed because No space left on device
 error: pyxis:     FATAL ERROR:writer: failed to write file /raid/containers/data/user-40595/pyxis_<...>/usr/local/lib/.../foo.pyc
 ```
 
-`unsquashfs` runs out of space mid-extraction. Enroot's pre-check does not
-always catch this (different threshold, or the partition fills between the
-check and the extract). The path is captured in the log so the owner can
-be inferred from it.
+`unsquashfs` runs out of space mid-extraction. Enroot does not check free
+space before extracting a container (only self-extracting bundles do), so
+a full partition first shows up as this write error. The path is captured
+in the log so the owner can be inferred from it.
 
 **Owner:** depends on the captured path.
 
