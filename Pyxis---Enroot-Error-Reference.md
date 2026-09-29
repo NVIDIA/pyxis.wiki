@@ -46,6 +46,30 @@ upgrade, or ABI mismatch between user-space libraries and kernel module.
 
 **Owner:** cluster operator.
 
+### nvidia-container-cli: initialization error
+
+```
+error: pyxis:     nvidia-container-cli: initialization error: nvml error: driver not loaded
+error: pyxis:     [ERROR] /etc/enroot/hooks.d/98-nvidia.sh exited with return code 1
+```
+
+```
+error: pyxis:     nvidia-container-cli: initialization error: load library failed: libnvidia-ml.so.1: cannot open shared object file: no such file or directory
+error: pyxis:     [ERROR] /etc/enroot/hooks.d/98-nvidia.sh exited with return code 1
+```
+
+libnvidia-container fails while loading and initializing NVML on the host,
+before any device or container setup. The suffix names the cause:
+`driver not loaded` (kernel module not loaded), `load library failed`
+(user-space driver libraries missing), or `driver/library version mismatch`
+(libraries and kernel module from different driver versions, typically
+after an upgrade without a reload). On a CPU-only node with the toolkit
+installed but no driver, the fix from
+[nvidia-container-cli not installed on the node](#nvidia-container-cli-not-installed-on-the-node)
+applies.
+
+**Owner:** cluster operator.
+
 ### nvidia-container-cli: device error (bad device spec)
 
 ```
@@ -148,6 +172,23 @@ sysfs directory does not exist and the hook fails.
 
 **Owner:** cluster operator. Load the missing IB module(s) or remove the
 mellanox hook on nodes where InfiniBand is not provisioned.
+
+### `10-cgroups.sh` hook failed
+
+```
+error: pyxis:     [ERROR] /etc/enroot/hooks.d/10-cgroups.sh exited with return code <N>
+```
+
+The cgroups hook exposes the job's cgroup inside the container: it reads
+`/proc/self/cgroup` and `/proc/self/mountinfo`, then appends read-only bind
+mounts of the job's cgroup subtree to the container mount list in
+`$ENROOT_RUNTIME_PATH/fstab`. Controllers without a matching mount are
+skipped rather than treated as errors, so a non-zero exit means one of
+those reads or writes failed (for example, `ENROOT_RUNTIME_PATH` is full or
+read-only). The hook runs with `set -eu`, so the failing command is
+reported just above this line.
+
+**Owner:** cluster operator.
 
 ---
 
@@ -510,6 +551,29 @@ check and the extract). The path is captured in the log so the owner can
 be inferred from it.
 
 **Owner:** depends on the captured path.
+
+### Not enough space to extract an enroot bundle
+
+```
+$ enroot bundle -o ubuntu.run ubuntu.sqsh
+$ ENROOT_TEMP_PATH=/mnt ./ubuntu.run true    # /mnt is a 1 MB tmpfs
+
+[ERROR] Not enough space left in /mnt (78900 KB needed)
+```
+
+A self-extracting bundle (`enroot bundle`) checks free space before it
+unpacks its image and aborts if the destination is too small. It unpacks
+into a new directory under `$ENROOT_TEMP_PATH` (falling back to `$TMPDIR`,
+then `/tmp`), or into its target directory with `--keep`. The message
+names the parent of that directory; the size is the uncompressed image.
+Pyxis does not use bundles: the job ran a `.run` file directly, so the
+line has no `pyxis:` prefix.
+
+**Owner:** depends on the path. Under `/home/*` or `/lustre/*` the space is
+the user's to manage. For a node-local path such as `/tmp`, check whether
+the image simply exceeds what the node provides (the user can point
+`ENROOT_TEMP_PATH` at a larger filesystem) before treating it as a
+capacity problem on the node.
 
 ---
 
